@@ -23,9 +23,9 @@
     "release:prepare": "yarn check && node scripts/prepare-release.ts"
   },
   "dependencies": {
-    "@uppy/core": "6.3.0",
-    "@uppy/dashboard": "6.0.2",
-    "@uppy/transloadit": "6.0.1"
+    "@uppy/core": "6.4.0",
+    "@uppy/dashboard": "6.0.4",
+    "@uppy/transloadit": "6.1.1"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.16",
