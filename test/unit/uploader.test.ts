@@ -454,6 +454,19 @@ describe('upload session isolation', () => {
     expect(instance.triggerEvent).toHaveBeenLastCalledWith('completed')
   })
 
+  it.each([
+    { ok: 'ASSEMBLY_CANCELED', message: 'The Assembly was canceled.' },
+    { error: 'INTERNAL_COMMAND_ERROR', message: 'The Assembly failed.' },
+  ])('reports an Assembly that ended without success as failed: %o', (status) => {
+    const client = clients[0]
+    client.emit('upload', 'first-upload')
+    client.emit('transloadit:assembly-created', { assembly_id: 'ended' })
+    client.emit('transloadit:complete', { assembly_id: 'ended', results: {}, ...status })
+    expect(instance.triggerEvent).not.toHaveBeenCalledWith('completed')
+    expect(states.is_uploading).toBe(false)
+    expect(states.error_message).toBe(status.message)
+  })
+
   it.each([false, true])('ignores superseded successful completions (created=%s)', (created) => {
     const client = clients[0]
     client.emit('upload', 'first-upload')
@@ -541,6 +554,24 @@ describe('legacy background upload', () => {
     expect(client.destroyed).toBe(false)
     client.emit('transloadit:complete', { assembly_id: 'retry', results: {} })
     expect(fetch).toHaveBeenCalledExactlyOnceWith('https://example.com/hook', expect.any(Object))
+    expect(client.destroyed).toBe(true)
+    vi.unstubAllGlobals()
+  })
+
+  it('does not notify for a canceled Assembly, and cleans up a dismissed modal', () => {
+    const fetch = vi.fn().mockResolvedValue({ ok: true })
+    vi.stubGlobal('fetch', fetch)
+    open(properties, { ...context, keys: { 'NOTIFY URL': 'https://example.com/hook' } })
+    const client = clients[0]
+    client.emit('upload', 'upload')
+    client.emit('transloadit:assembly-created', { assembly_id: 'canceled' })
+    client.emit('dashboard:modal-closed')
+    client.emit('transloadit:complete', {
+      assembly_id: 'canceled',
+      ok: 'ASSEMBLY_CANCELED',
+      results: {},
+    })
+    expect(fetch).not.toHaveBeenCalled()
     expect(client.destroyed).toBe(true)
     vi.unstubAllGlobals()
   })

@@ -21,13 +21,15 @@ test.beforeEach(async ({ page }) => {
   errors.set(page, issues)
   page.on('pageerror', (error) => issues.push(error.message))
   page.on('console', (message) => {
-    // Uppy logs the upload errors that these tests cause on purpose. Bubble's own states and events
-    // are asserted instead, so only messages from elsewhere count as unexpected.
-    if (message.type() === 'error' && !message.text().startsWith('[Uppy]'))
-      issues.push(message.text())
+    // Uppy logs the validation errors that these tests cause on purpose. Other messages count.
+    const expected =
+      /^\[Uppy\] \[[\d:]+\] (Provide |You can only upload: |.+ exceeds maximum allowed size)/
+    if (message.type() === 'error' && !expected.test(message.text())) issues.push(message.text())
   })
   page.on('requestfailed', (request) => {
     const url = new URL(request.url())
+    // Uppy revokes a thumbnail's URL as soon as it is no longer needed, even while it still loads.
+    if (url.protocol === 'blob:' && request.failure()?.errorText === 'net::ERR_ABORTED') return
     issues.push(`Failed request: ${url.protocol} ${url.origin} (${request.failure()?.errorText})`)
   })
   await page.goto(harness.url)

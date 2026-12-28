@@ -943,11 +943,11 @@ __metadata:
   linkType: hard
 
 "@uppy/thumbnail-generator@npm:^6.0.3":
-  version: 6.0.4
-  resolution: "@uppy/thumbnail-generator@npm:6.0.4"
+  version: 6.0.3
+  resolution: "@uppy/thumbnail-generator@npm:6.0.3"
   peerDependencies:
-    "@uppy/core": ^6.5.0
-  checksum: 10c0/a9518e6f973ca9242cae6c86b86358666edecb0d2f75ac6e2b06cad8970ba1b3b8eda23759948be1b4e55ebecc40ee8e5c01a11889f2bf08ab61546aa89ea06d
+    "@uppy/core": ^6.4.0
+  checksum: 10c0/d308d9796b440b39ecc07b1c53f515a8d9e24848f827ff46157c8a740acbb3538abf9764b1e395d87a4b6d354ee5594ffb41859717fcea122cc561976a882ab0
   languageName: node
   linkType: hard
 
@@ -965,13 +965,13 @@ __metadata:
   linkType: hard
 
 "@uppy/tus@npm:^6.0.2":
-  version: 6.0.3
-  resolution: "@uppy/tus@npm:6.0.3"
+  version: 6.0.2
+  resolution: "@uppy/tus@npm:6.0.2"
   dependencies:
     tus-js-client: "npm:^4.3.1"
   peerDependencies:
-    "@uppy/core": ^6.5.0
-  checksum: 10c0/4a6792c41b3302f70070bde5227d41fd72a50fcb6eac0589f26df6935248b2a558956121360c36a738c8f0e1a671b100bd08a9bd11c26a2eaccffeaa2730814a
+    "@uppy/core": ^6.4.0
+  checksum: 10c0/b75aa404616812f5589f86c612213c8556a5930e832c58d5ab9bb82153d2fb64f46c0ec68a637e65e22f3838ea4067f0ba8b2774a0ff41aab8d16b3cf87444dd
   languageName: node
   linkType: hard
 
