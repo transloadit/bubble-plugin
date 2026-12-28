@@ -12,8 +12,8 @@ config keeps Node globals out of `src/` and the browser harness. Bubble callback
 remain generated JavaScript for editor sync; the legacy `AAp` export stays unchanged.
 
 Edit TypeScript in `src/`, then run `corepack yarn build` and commit the generated callbacks and
-header. The header loads the pinned official Uppy 6.0.5 ESM/CSS CDN bundle, whose core 6.3.0,
-Dashboard 6.0.2 and Transloadit 6.0.1 match the typed npm dependencies. Upgrade these together;
+header. The header loads the pinned official Uppy 6.0.9 ESM/CSS CDN bundle, whose core 6.4.0,
+Dashboard 6.0.4 and Transloadit 6.1.1 match the typed npm dependencies. Upgrade these together;
 Dependabot cannot choose the corresponding CDN release for you. Only our glue is minified into
 the header; no vendored Uppy bundle needs reviewing. Apps must allow `releases.transloadit.com`
 and Transloadit's API/upload/result hosts through their CSP/network policy.

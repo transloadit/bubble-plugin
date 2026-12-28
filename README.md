@@ -26,7 +26,10 @@ verified after publication before linking builders to it.
 The `params` string supports a Template ID:
 
 ```json
-{"auth":{"key":"PUBLIC_AUTH_KEY","expires":"2026-10-30T12:00:00Z"},"template_id":"TEMPLATE_ID"}
+{
+  "auth": { "key": "PUBLIC_AUTH_KEY", "expires": "2026-10-30T12:00:00Z" },
+  "template_id": "TEMPLATE_ID"
+}
 ```
 
 Or replace `template_id` with `steps` containing your Assembly Instructions. Generate it and

@@ -21,10 +21,15 @@ test.beforeEach(async ({ page }) => {
   errors.set(page, issues)
   page.on('pageerror', (error) => issues.push(error.message))
   page.on('console', (message) => {
-    if (message.type() === 'error') issues.push(message.text())
+    // Uppy logs the validation errors that these tests cause on purpose. Other messages count.
+    const expected =
+      /^\[Uppy\] \[[\d:]+\] (Provide |You can only upload: |.+ exceeds maximum allowed size)/
+    if (message.type() === 'error' && !expected.test(message.text())) issues.push(message.text())
   })
   page.on('requestfailed', (request) => {
     const url = new URL(request.url())
+    // Uppy revokes a thumbnail's URL as soon as it is no longer needed, even while it still loads.
+    if (url.protocol === 'blob:' && request.failure()?.errorText === 'net::ERR_ABORTED') return
     issues.push(`Failed request: ${url.protocol} ${url.origin} (${request.failure()?.errorText})`)
   })
   await page.goto(harness.url)
@@ -373,8 +378,10 @@ for (const phase of ['transfer', 'processing']) {
       // Polling and SSE can independently request the same final status.
       window.sources[1].listeners.message({ data: 'assembly_finished' })
       window.sources[1].listeners.message({ data: 'assembly_finished' })
-      window.finalRequests[0]()
     })
+    // Uppy requests the final status asynchronously, and only once.
+    await expect.poll(() => page.evaluate(() => window.finalRequests.length)).toBe(1)
+    await page.evaluate(() => window.finalRequests[0]())
     await expect.poll(() => page.evaluate(() => window.events.includes('completed'))).toBe(true)
     expect(await page.evaluate(() => window.states.assembly_id)).toBe('fixture-2')
     const client = await page.evaluateHandle(() => window.getUppy())
@@ -383,17 +390,24 @@ for (const phase of ['transfer', 'processing']) {
     await page.getByRole('button', { name: /Upload 1 file/ }).click()
     await expect.poll(() => requests.includes('POST /tus/3/')).toBe(true)
     expect(await page.evaluate((previous) => window.getUppy() === previous, client)).toBe(true)
-    await page.evaluate(() => window.finalRequests[1]())
+    // A late completion of the previous Assembly must not finish the current upload.
+    await page.evaluate(() =>
+      window.getUppy().emit('transloadit:complete', {
+        assembly_id: 'fixture-2',
+        ok: 'ASSEMBLY_COMPLETED',
+        uploads: [],
+        results: {},
+      }),
+    )
     expect(await page.evaluate(() => window.states.is_uploading)).toBe(true)
     expect(await page.evaluate(() => window.states.assembly_id)).toBe('fixture-3')
     expect(await page.evaluate(() => window.states.assembly_json)).toBe('')
     expect(
       await page.evaluate(() => window.events.filter((event) => event === 'completed').length),
     ).toBe(1)
-    await page.evaluate(() => {
-      window.sources[2].listeners.message({ data: 'assembly_finished' })
-      window.finalRequests[2]()
-    })
+    await page.evaluate(() => window.sources[2].listeners.message({ data: 'assembly_finished' }))
+    await expect.poll(() => page.evaluate(() => window.finalRequests.length)).toBe(2)
+    await page.evaluate(() => window.finalRequests[1]())
     await expect
       .poll(() =>
         page.evaluate(() => window.events.filter((event) => event === 'completed').length),

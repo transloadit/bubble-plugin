@@ -227,6 +227,11 @@ export function update(instance: Instance, properties: Properties, context: Cont
           failedAssemblies.has(assembly.assembly_id ?? '')
         )
           return
+        // Uppy also emits this event for an Assembly that was canceled or failed on the server.
+        if (assembly.error || assembly.ok === 'ASSEMBLY_CANCELED') {
+          failure(new Error(assembly.message || assembly.error || 'The Assembly was canceled.'))
+          return
+        }
         const results = assembly.results ?? {}
         const urls = Object.values(results)
           .flat()
@@ -349,8 +354,11 @@ export function open(properties: Properties, context: Context) {
       id !== instance.data.assemblyId ||
       instance.data.failedAssemblies?.has(id) ||
       notifiedAssemblies.has(id)
-    )
+    ) {
+      // A canceled Assembly ends without an error event, so a dismissed modal is cleaned up here.
+      if (closed && !instance.data.isUploading) dispose()
       return
+    }
     // Per-file retries can leave the modal open while duplicate final-status requests resolve.
     notifiedAssemblies.add(id)
     const url = context.keys['NOTIFY URL']

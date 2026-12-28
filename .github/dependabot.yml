@@ -8,7 +8,7 @@ updates:
       default-days: 7
     groups:
       uppy:
-        patterns: ['@uppy/*']
+        patterns: ["@uppy/*"]
       dev-dependencies:
         dependency-type: development
         update-types: [minor, patch]
