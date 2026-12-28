@@ -2,13 +2,13 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 
 import { build } from 'esbuild'
 
-// Uppy 6.0.5 ships the exact core/dashboard/transloadit versions in package.json.
+// Uppy 6.0.9 ships the exact core/dashboard/transloadit versions in package.json.
 // The versioned Transloadit CDN is a trusted runtime dependency; keep its pin and typed API in sync.
-const cdn = 'https://releases.transloadit.com/uppy/v6.0.5/uppy.min'
+const cdn = 'https://releases.transloadit.com/uppy/v6.0.9/uppy.min'
 const modules: Record<string, [string, string]> = {
-  '@uppy/core': ['Uppy', '6.3.0'],
-  '@uppy/dashboard': ['Dashboard', '6.0.2'],
-  '@uppy/transloadit': ['Transloadit', '6.0.1'],
+  '@uppy/core': ['Uppy', '6.4.0'],
+  '@uppy/dashboard': ['Dashboard', '6.0.4'],
+  '@uppy/transloadit': ['Transloadit', '6.1.1'],
 }
 const { dependencies }: { dependencies: Record<string, string> } = JSON.parse(
   await readFile('package.json', 'utf8'),

@@ -135,20 +135,19 @@ describe('upload states and failures', () => {
     expect(states.assembly_json).toBe('')
   })
 
-  it.each([
-    'error',
-    'upload-error',
-    'transloadit:assembly-error',
-  ])('publishes %s without a false completed event', (event) => {
-    const client = clients[0]
-    client.emit('upload', 'upload-1')
-    const error = new Error('API request failed')
-    client.emit(event, ...(event === 'error' ? [error] : [null, error]))
-    client.emit('complete', { uploadID: 'upload-1', successful: [{}], failed: [] })
-    expect(states.error_message).toBe('API request failed')
-    expect(states.is_uploading).toBe(false)
-    expect(instance.triggerEvent).not.toHaveBeenCalledWith('completed')
-  })
+  it.each(['error', 'upload-error', 'transloadit:assembly-error'])(
+    'publishes %s without a false completed event',
+    (event) => {
+      const client = clients[0]
+      client.emit('upload', 'upload-1')
+      const error = new Error('API request failed')
+      client.emit(event, ...(event === 'error' ? [error] : [null, error]))
+      client.emit('complete', { uploadID: 'upload-1', successful: [{}], failed: [] })
+      expect(states.error_message).toBe('API request failed')
+      expect(states.is_uploading).toBe(false)
+      expect(instance.triggerEvent).not.toHaveBeenCalledWith('completed')
+    },
+  )
 
   it('does not signal completed for an upload result with failed files', () => {
     clients[0].emit('complete', { failed: [{}] })
@@ -473,27 +472,27 @@ describe('upload session isolation', () => {
     expect(instance.triggerEvent).toHaveBeenLastCalledWith('completed')
   })
 
-  it.each([
-    false,
-    true,
-  ])('ignores old Assembly errors after retry starts (created=%s)', (created) => {
-    const client = clients[0]
-    client.emit('upload', 'first-upload')
-    client.emit('transloadit:assembly-created', { assembly_id: 'old' })
-    client.emit('error', new Error('Transfer failed'))
-    client.emit('upload', 'retry-upload')
-    if (created) client.emit('transloadit:assembly-created', { assembly_id: 'retry' })
-    client.emit(
-      'transloadit:assembly-error',
-      { assembly_id: 'old' },
-      new Error('Late status error'),
-    )
-    expect(states.is_uploading).toBe(true)
-    expect(states.error_message).toBe('')
-    if (!created) client.emit('transloadit:assembly-created', { assembly_id: 'retry' })
-    client.emit('transloadit:complete', { assembly_id: 'retry', results: {} })
-    expect(instance.triggerEvent).toHaveBeenLastCalledWith('completed')
-  })
+  it.each([false, true])(
+    'ignores old Assembly errors after retry starts (created=%s)',
+    (created) => {
+      const client = clients[0]
+      client.emit('upload', 'first-upload')
+      client.emit('transloadit:assembly-created', { assembly_id: 'old' })
+      client.emit('error', new Error('Transfer failed'))
+      client.emit('upload', 'retry-upload')
+      if (created) client.emit('transloadit:assembly-created', { assembly_id: 'retry' })
+      client.emit(
+        'transloadit:assembly-error',
+        { assembly_id: 'old' },
+        new Error('Late status error'),
+      )
+      expect(states.is_uploading).toBe(true)
+      expect(states.error_message).toBe('')
+      if (!created) client.emit('transloadit:assembly-created', { assembly_id: 'retry' })
+      client.emit('transloadit:complete', { assembly_id: 'retry', results: {} })
+      expect(instance.triggerEvent).toHaveBeenLastCalledWith('completed')
+    },
+  )
 
   it('allows a detached Bubble canvas to be attached and updated again', async () => {
     const canvas = '0' in instance.canvas ? instance.canvas[0] : instance.canvas
@@ -562,19 +561,18 @@ describe('legacy background upload', () => {
     vi.unstubAllGlobals()
   })
 
-  it.each([
-    'error',
-    'upload-error',
-    'transloadit:assembly-error',
-  ])('releases a dismissed picker on %s', (event) => {
-    open(properties, context)
-    const client = clients[0]
-    client.emit('upload', 'legacy-upload')
-    client.emit('dashboard:modal-closed')
-    const error = new Error('Upload failed')
-    client.emit(event, ...(event === 'error' ? [error] : [null, error]))
-    expect(client.destroyed).toBe(true)
-  })
+  it.each(['error', 'upload-error', 'transloadit:assembly-error'])(
+    'releases a dismissed picker on %s',
+    (event) => {
+      open(properties, context)
+      const client = clients[0]
+      client.emit('upload', 'legacy-upload')
+      client.emit('dashboard:modal-closed')
+      const error = new Error('Upload failed')
+      client.emit(event, ...(event === 'error' ? [error] : [null, error]))
+      expect(client.destroyed).toBe(true)
+    },
+  )
 
   it('keeps a dismissed upload alive until it sends its notification', async () => {
     const fetch = vi.fn().mockResolvedValue({ ok: true })
