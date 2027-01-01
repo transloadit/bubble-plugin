@@ -868,10 +868,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@transloadit/types@npm:^4.4.0":
-  version: 4.5.0
-  resolution: "@transloadit/types@npm:4.5.0"
-  checksum: 10c0/d02f1676c74a594b8b735273e4f19c62c770ca71f28a6e5cc2de9724e14084a9272d7d6222af0cb39066952608a2cd0e245d8c27f9d0c38dd0b31fcb2452d0f2
+"@transloadit/types@npm:^6.5.0":
+  version: 6.8.0
+  resolution: "@transloadit/types@npm:6.8.0"
+  checksum: 10c0/f2f3f0edbe354a80d382282d63c9a66f7bccabf58f1cb3912fc8463851555e451ce0286a988e8a0fd43daee3b5feef5aa860b1752510c6a57fd2873bae7db1ef
   languageName: node
   linkType: hard
 
@@ -908,9 +908,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@uppy/core@npm:6.4.0":
-  version: 6.4.0
-  resolution: "@uppy/core@npm:6.4.0"
+"@uppy/core@npm:6.5.0":
+  version: 6.5.0
+  resolution: "@uppy/core@npm:6.5.0"
   dependencies:
     "@transloadit/prettier-bytes": "npm:^2.0.0"
     classnames: "npm:^2.5.1"
@@ -921,57 +921,57 @@ __metadata:
     p-retry: "npm:^8.0.0"
     preact: "npm:^10.29.2"
     type-fest: "npm:^5.10.0"
-  checksum: 10c0/8dfc8d836c4fff03105ee7c066e50d16b61a358e9fbfdca803bca96fa2d58f1bc1e2c77eb501eebecf7748c0c228d80cfb1d573cdbb7679c7c94458a3db07fb9
+  checksum: 10c0/c13a590a00ff58a3536331a385d06eba4ff62dde819d4f44d8de0b3c5f4c7b8fbb7b4e4c146b2ca865d30f438fa2ae2b262638bd15d79623f79f7797bbc3f450
   languageName: node
   linkType: hard
 
-"@uppy/dashboard@npm:6.0.4":
-  version: 6.0.4
-  resolution: "@uppy/dashboard@npm:6.0.4"
+"@uppy/dashboard@npm:6.0.5":
+  version: 6.0.5
+  resolution: "@uppy/dashboard@npm:6.0.5"
   dependencies:
     "@transloadit/prettier-bytes": "npm:^2.0.0"
-    "@uppy/thumbnail-generator": "npm:^6.0.3"
+    "@uppy/thumbnail-generator": "npm:^6.0.4"
     classnames: "npm:^2.5.1"
     lodash: "npm:^4.18.1"
     nanoid: "npm:^6.0.2"
     preact: "npm:^10.29.2"
     shallow-equal: "npm:^3.1.0"
   peerDependencies:
-    "@uppy/core": ^6.4.0
-  checksum: 10c0/e0d60e9f4df29e91720c3e8ad4b35a8a00ff8fed47b7976768a648d0d82542949eae32db0aee9f6f288ed167a79171d5f77db01e17cc315822a95ee16a93c92f
+    "@uppy/core": ^6.5.0
+  checksum: 10c0/07883644ec3f634a76f2ba1a9a3ade7b6b6c129ecc9385e93c3b84aa49bb7683796af97b15f8a48d0fa03714f5f70649f0aeed0a28c380ecdc66010d87a6e949
   languageName: node
   linkType: hard
 
-"@uppy/thumbnail-generator@npm:^6.0.3":
-  version: 6.0.3
-  resolution: "@uppy/thumbnail-generator@npm:6.0.3"
+"@uppy/thumbnail-generator@npm:^6.0.4":
+  version: 6.0.4
+  resolution: "@uppy/thumbnail-generator@npm:6.0.4"
   peerDependencies:
-    "@uppy/core": ^6.4.0
-  checksum: 10c0/d308d9796b440b39ecc07b1c53f515a8d9e24848f827ff46157c8a740acbb3538abf9764b1e395d87a4b6d354ee5594ffb41859717fcea122cc561976a882ab0
+    "@uppy/core": ^6.5.0
+  checksum: 10c0/a9518e6f973ca9242cae6c86b86358666edecb0d2f75ac6e2b06cad8970ba1b3b8eda23759948be1b4e55ebecc40ee8e5c01a11889f2bf08ab61546aa89ea06d
   languageName: node
   linkType: hard
 
-"@uppy/transloadit@npm:6.1.1":
-  version: 6.1.1
-  resolution: "@uppy/transloadit@npm:6.1.1"
+"@uppy/transloadit@npm:6.2.0":
+  version: 6.2.0
+  resolution: "@uppy/transloadit@npm:6.2.0"
   dependencies:
-    "@transloadit/types": "npm:^4.4.0"
-    "@uppy/tus": "npm:^6.0.2"
+    "@transloadit/types": "npm:^6.5.0"
+    "@uppy/tus": "npm:^6.0.3"
     component-emitter: "npm:^2.0.0"
   peerDependencies:
-    "@uppy/core": ^6.4.0
-  checksum: 10c0/40920b3714da7668fc998d4b93ae230923b55bff37026c03a1aaf39dafffa3038719eeefe258164c3c99b87a9ba037b133afabb77875753e97f0dcc9e2812ea5
+    "@uppy/core": ^6.5.0
+  checksum: 10c0/dad0fba93da4ad80bc58cf2ea7750bbaa3cf0683ee6c29ca89803e6cea2a3b441e4724f5c0375cfbc129bb2f6da0eeed33a77b9d7abebaf17c724b8c917e3ae1
   languageName: node
   linkType: hard
 
-"@uppy/tus@npm:^6.0.2":
-  version: 6.0.2
-  resolution: "@uppy/tus@npm:6.0.2"
+"@uppy/tus@npm:^6.0.3":
+  version: 6.0.3
+  resolution: "@uppy/tus@npm:6.0.3"
   dependencies:
     tus-js-client: "npm:^4.3.1"
   peerDependencies:
-    "@uppy/core": ^6.4.0
-  checksum: 10c0/b75aa404616812f5589f86c612213c8556a5930e832c58d5ab9bb82153d2fb64f46c0ec68a637e65e22f3838ea4067f0ba8b2774a0ff41aab8d16b3cf87444dd
+    "@uppy/core": ^6.5.0
+  checksum: 10c0/4a6792c41b3302f70070bde5227d41fd72a50fcb6eac0589f26df6935248b2a558956121360c36a738c8f0e1a671b100bd08a9bd11c26a2eaccffeaa2730814a
   languageName: node
   linkType: hard
 
@@ -2162,9 +2162,9 @@ __metadata:
     "@changesets/cli": "npm:^3.0.3"
     "@playwright/test": "npm:1.66.1"
     "@types/node": "npm:^22"
-    "@uppy/core": "npm:6.4.0"
-    "@uppy/dashboard": "npm:6.0.4"
-    "@uppy/transloadit": "npm:6.1.1"
+    "@uppy/core": "npm:6.5.0"
+    "@uppy/dashboard": "npm:6.0.5"
+    "@uppy/transloadit": "npm:6.2.0"
     "@vitest/coverage-v8": "npm:5.1.2"
     esbuild: "npm:0.28.2"
     jsdom: "npm:^30.1.3"
